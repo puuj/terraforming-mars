@@ -3,9 +3,9 @@ import {MarsBotDraftPriority} from '../MarsBotCorpTypes';
 import {Tag} from '../../../common/cards/Tag';
 import {MarsBotBoard} from '../MarsBotBoard';
 import {hasIntersection, intersection} from '@/common/utils/utils';
-import {cardTagsIncludingEvent} from '../MarsBotTags';
+import {MarsBotTags} from '../MarsBotTags';
 
-/** Shuffles an array in place. The game passes a random shuffle; tests pass an order they control. */
+/** Shuffles an array in place. */
 export type Shuffler = <T>(items: Array<T>) => void;
 
 /** Chooses MarsBot's draft card and its post-draft discard from the corp's draft priority. */
@@ -119,8 +119,9 @@ export class MarsBotDraftResolver {
   }
 
   /**
-   * Aridor drafts for a track, not a tag list: every tag on that track counts alike, the card with
-   * the most of them wins and ties go at random.
+   * Picks the card with the most tags on the least advanced track, ties at random.
+   *
+   * Aridor drafts for a track, not a tag list, so every tag on that track counts alike.
    */
   private pickByLeastAdvancedTrack(hand: Array<IProjectCard>): IProjectCard {
     return this.pickBest(hand, (card) => this.scoreByTrack(card));
@@ -128,7 +129,7 @@ export class MarsBotDraftResolver {
 
   private scoreByTrack(card: IProjectCard): ReadonlyArray<number> {
     const trackTags = this.leastAdvancedTrackTags();
-    return [intersection(cardTagsIncludingEvent(card), trackTags).length];
+    return [intersection(MarsBotTags.cardTagsIncludingEvent(card), trackTags).length];
   }
 
   private leastAdvancedTrackTags(): ReadonlyArray<Tag> {
@@ -145,17 +146,17 @@ export class MarsBotDraftResolver {
    * printed tags, so a wild tag matches nothing.
    */
   private scoreByTags(card: IProjectCard, priorityTags: ReadonlyArray<Tag>): ReadonlyArray<number> {
-    const tags = cardTagsIncludingEvent(card);
+    const tags = MarsBotTags.cardTagsIncludingEvent(card);
     return priorityTags.map((priorityTag) => tags.filter((tag) => tag === priorityTag).length);
   }
 
   private hasAnyTag(card: IProjectCard, priorityTags: ReadonlyArray<Tag>): boolean {
-    return hasIntersection(cardTagsIncludingEvent(card), priorityTags);
+    return hasIntersection(MarsBotTags.cardTagsIncludingEvent(card), priorityTags);
   }
 
   /** Counts every tag on the card, wild tags included. */
   private countTags(card: IProjectCard): number {
-    return cardTagsIncludingEvent(card).length;
+    return MarsBotTags.cardTagsIncludingEvent(card).length;
   }
 }
 
