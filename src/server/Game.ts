@@ -1284,7 +1284,7 @@ export class Game implements IGame, Logger {
 
     this.venusScaleLevel = newValue;
 
-    if (this.gameOptions.venusNextExtension && this.gameOptions.requiresVenusTrackCompletion && this.marsIsTerraformed()) {
+    if (this.gameOptions.expansions.venus && this.gameOptions.requiresVenusTrackCompletion && this.marsIsTerraformed()) {
       this.log('Mars is terraformed!');
     }
 

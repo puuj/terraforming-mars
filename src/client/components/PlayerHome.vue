@@ -320,19 +320,6 @@ export default defineComponent({
 
       return color;
     },
-    getPlayerCssForTurnOrder: (
-      player: PublicPlayerModel,
-      highlightActive: boolean,
-    ): string => {
-      const classes = ['highlighter_box'];
-      if (highlightActive) {
-        if (player.needsToDraft || (player.needsToDraft === undefined && player.isActive)) {
-          classes.push('player_is_active');
-        }
-        classes.push(playerColorClass(player.color, 'bg'));
-      }
-      return classes.join(' ');
-    },
     getFleetsCountRange(player: PublicPlayerModel): Array<number> {
       const fleetsRange = [];
       for (let i = 0; i < player.fleetSize - player.tradesThisGeneration; i++) {

@@ -114,7 +114,7 @@ function toPlayers(config: NewGameConfig): Array<Player> {
       email = parts[1];
     }
     return new Player(
-      p.name,
+      name,
       p.color,
       p.beginner,
       Number(p.handicap), // For some reason handicap is coming up a string.
